@@ -209,14 +209,14 @@
                 <button class="play-button">Play Now!</button>
             </div>
 
-            <div class="game-card coming-soon">
+            <div class="game-card" onclick="playGame('target-master')">
                 <span class="game-icon">🎯</span>
                 <h2 class="game-title">Target Master</h2>
                 <p class="game-description">
                     Test your precision and aim in this exciting target shooting game. 
                     Hit bullseyes and unlock new challenges!
                 </p>
-                <button class="play-button">Coming Soon</button>
+                <button class="play-button">Play Now!</button>
             </div>
 
             <div class="game-card coming-soon">
@@ -250,6 +250,9 @@
             switch(gameId) {
                 case 'banana-symphony':
                     window.location.href = 'games/banana-symphony/index.html';
+                    break;
+                case 'target-master':
+                    window.location.href = 'games/target-master/index.html';
                     break;
                 default:
                     console.log('Game not available yet:', gameId);
