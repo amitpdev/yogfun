@@ -25,7 +25,7 @@
             overflow: hidden;
         }
 
-        .banana {
+        .fruit {
             position: absolute;
             font-size: 80px;
             cursor: pointer;
@@ -34,11 +34,11 @@
             filter: drop-shadow(3px 3px 6px rgba(0,0,0,0.3));
         }
 
-        .banana:hover {
+        .fruit:hover {
             transform: scale(1.1);
         }
 
-        .banana:active {
+        .fruit:active {
             transform: scale(0.9);
         }
 
@@ -58,7 +58,7 @@
             transition: opacity 0.3s ease;
         }
 
-        .banana:hover .click-counter {
+        .fruit:hover .click-counter {
             opacity: 1;
         }
 
@@ -101,7 +101,7 @@
             }
         }
 
-        .banana.spawning {
+        .fruit.spawning {
             animation: spawn 0.8s ease-out;
         }
 
@@ -128,19 +128,108 @@
             transform: translateY(-2px);
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
+
+        .fruit-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 15px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            border: 3px solid #FFD700;
+            z-index: 1001;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            min-width: 200px;
+        }
+
+        .fruit-counter h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            color: #FF6B35;
+            text-align: center;
+        }
+
+        .counter-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 5px 0;
+            padding: 5px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .counter-item.unlocked {
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .counter-item.locked {
+            opacity: 0.5;
+        }
+
+        .fruit-icon {
+            font-size: 20px;
+            margin-right: 10px;
+        }
+
+        .unlock-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 215, 0, 0.95);
+            color: #333;
+            padding: 20px 30px;
+            border-radius: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            border: 3px solid #FF6B35;
+            z-index: 2000;
+            animation: unlockPulse 2s ease-in-out;
+        }
+
+        @keyframes unlockPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
     </style>
 </head>
 <body>
     <a href="../../index.html" class="back-button">← Back to YogFun</a>
-    <div class="title">🍌 Banana Symphony 🍌</div>
+    <div class="title">🍎 Fruit Symphony 🍌</div>
+    
+    <div class="fruit-counter" id="fruitCounter">
+        <h3>🍇 Fruit Collection</h3>
+        <div class="counter-item unlocked" id="bananaCounter">
+            <span><span class="fruit-icon">🍌</span>Bananas:</span>
+            <span id="bananaCount">0</span>
+        </div>
+        <div class="counter-item locked" id="watermelonCounter">
+            <span><span class="fruit-icon">🍉</span>Watermelons:</span>
+            <span id="watermelonCount">0</span>
+        </div>
+        <div class="counter-item locked" id="appleCounter">
+            <span><span class="fruit-icon">🍎</span>Apples:</span>
+            <span id="appleCount">0</span>
+        </div>
+        <div class="counter-item locked" id="pearCounter">
+            <span><span class="fruit-icon">🍐</span>Pears:</span>
+            <span id="pearCount">0</span>
+        </div>
+    </div>
     
     <div class="game-container" id="gameContainer">
         <!-- Bananas will be spawned here -->
     </div>
     
     <div class="instructions">
-        Click on bananas to make sounds! 🎵<br>
-        Click 5 times to spawn a new banana! 🌟
+        Click on fruits to make sounds! 🎵<br>
+        Click 5 times to spawn new fruits! 🌟<br>
+        Collect 50 of each fruit to unlock the next one! 🎊
     </div>
 
     <script src="script.js"></script>
